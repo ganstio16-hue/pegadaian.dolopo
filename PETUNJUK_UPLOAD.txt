@@ -1,19 +1,25 @@
-PANDUAN TRING! — PAKET WEBSITE OPTIMASI
+PANDUAN TRING! — PAKET WEBSITE SIAP GITHUB PAGES
 
-Isi paket:
-- index.html: halaman utama untuk GitHub Pages.
-- Panduan_Tring_Revisi_Cicil_Tabungan_Emas_Final.html: nama file langsung/alias.
-- assets/: gambar panduan dalam format WebP yang dioptimalkan.
+ISI PAKET
+- index.html: halaman utama yang otomatis dibuka GitHub Pages.
+- Panduan_Tring_Revisi_Cicil_Tabungan_Emas_Final.html: salinan dengan nama file panduan sebelumnya.
+- logo-tring.png: logo Tring! by Pegadaian dari gambar yang kamu kirim.
+- File .webp: seluruh gambar langkah panduan yang sudah dioptimalkan.
 
-CARA UPLOAD KE GITHUB
-1. Ekstrak ZIP ini.
-2. Buka repository GitHub: pegadaian.dolopo.
-3. Upload index.html dan folder assets beserta seluruh isinya ke folder utama (root) repository.
-4. Jika GitHub menanyakan penggantian file, ganti file HTML lama dan unggah folder assets.
-5. Pastikan Settings > Pages menggunakan branch main dan folder /(root).
-6. Tunggu proses Actions/Pages selesai, lalu buka https://ganstio16-hue.github.io/pegadaian.dolopo/.
+CARA MEMASANG
+1. Ekstrak ZIP ini di komputer.
+2. Buka repository GitHub: ganstio16-hue/pegadaian.dolopo.
+3. Klik Add file > Upload files.
+4. Pilih SEMUA isi hasil ekstrak (index.html, file HTML bernama panjang, logo-tring.png, dan semua file .webp).
+5. Pastikan semua file diunggah langsung ke halaman utama/root repository. Tidak perlu membuat folder assets.
+6. Jika diminta mengganti file yang sudah ada, gunakan versi dari paket ini lalu commit perubahan.
+7. Pastikan Settings > Pages menggunakan branch main dan folder /(root).
+8. Setelah deployment selesai, buka https://ganstio16-hue.github.io/pegadaian.dolopo/ dan refresh.
 
 PENTING
-- Jangan upload index.html saja. Folder assets wajib ikut di-upload karena gambar sekarang dipanggil sebagai file terpisah.
-- Isi panduan, kalimat, urutan menu, ikon, warna, dan desain dipertahankan.
-- Gambar dimuat saat panduan dibuka; gambar langkah berikutnya disiapkan setelah gambar saat ini selesai dimuat.
+- Jangan mengunggah ZIP sebagai satu file ke repository.
+- Jangan hanya mengunggah index.html. Logo dan semua file .webp juga harus ikut diunggah.
+- Nama file harus tetap sama persis karena URL gambar mengacu pada nama file tersebut.
+- Paket ini memakai file gambar WebP terpisah agar halaman awal lebih ringan. Gambar langkah berikutnya dimuat bertahap.
+- Tombol Sebelumnya/Selanjutnya mempertahankan posisi baca agar halaman tidak meloncat ke atas saat berpindah langkah.
+- Isi teks dan urutan langkah panduan mengikuti file sumber yang diberikan.

@@ -1,0 +1,19 @@
+PANDUAN TRING! — PAKET WEBSITE OPTIMASI
+
+Isi paket:
+- index.html: halaman utama untuk GitHub Pages.
+- Panduan_Tring_Revisi_Cicil_Tabungan_Emas_Final.html: nama file langsung/alias.
+- assets/: gambar panduan dalam format WebP yang dioptimalkan.
+
+CARA UPLOAD KE GITHUB
+1. Ekstrak ZIP ini.
+2. Buka repository GitHub: pegadaian.dolopo.
+3. Upload index.html dan folder assets beserta seluruh isinya ke folder utama (root) repository.
+4. Jika GitHub menanyakan penggantian file, ganti file HTML lama dan unggah folder assets.
+5. Pastikan Settings > Pages menggunakan branch main dan folder /(root).
+6. Tunggu proses Actions/Pages selesai, lalu buka https://ganstio16-hue.github.io/pegadaian.dolopo/.
+
+PENTING
+- Jangan upload index.html saja. Folder assets wajib ikut di-upload karena gambar sekarang dipanggil sebagai file terpisah.
+- Isi panduan, kalimat, urutan menu, ikon, warna, dan desain dipertahankan.
+- Gambar dimuat saat panduan dibuka; gambar langkah berikutnya disiapkan setelah gambar saat ini selesai dimuat.

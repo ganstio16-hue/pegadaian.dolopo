@@ -251,6 +251,7 @@ function renderMenu(){
         document.getElementById("guideTitle").textContent=activeFlow.title;
         show(guide);
         renderStep();
+        preloadFlowImages(activeFlow);
       } else {
         document.getElementById("comingTitle").textContent=cat.name;
         show(coming);
@@ -258,30 +259,42 @@ function renderMenu(){
     });
   });
 }
-function preloadNextStepImage(flow, stepIndex){
-  const nextImage=flow.images[stepIndex+1];
-  if(!nextImage) return;
-  const preloader=new Image();
-  preloader.decoding="async";
-  preloader.src=nextImage.src;
+// Reuse prepared image elements so a new step never displays the old screenshot.
+const preparedImages = new Map();
+function prepareStepImage(flow, stepIndex, priority="low"){
+  const data=flow.images[stepIndex];
+  if(!data) return null;
+  let image=preparedImages.get(data.src);
+  if(!image || (image.complete && image.naturalWidth===0)){
+    image=new Image(data.width,data.height);
+    image.loading="eager";
+    image.decoding="sync";
+    image.fetchPriority=priority;
+    image.alt="Tampilan aplikasi Tring! — "+flow.steps[stepIndex].title;
+    image.src=data.src;
+    preparedImages.set(data.src,image);
+    // Decode ahead when supported; the same element will be shown later.
+    if(typeof image.decode==="function") image.decode().catch(()=>{});
+  } else if(priority==="high"){
+    image.fetchPriority="high";
+  }
+  return image;
+}
+function preloadFlowImages(flow){
+  flow.images.forEach((_,i)=>prepareStepImage(flow,i,i<2?"high":"low"));
 }
 function renderStep(){
   const step=activeFlow.steps[current];
-  const flowAtRender=activeFlow;
-  const indexAtRender=current;
-  const stepImage=document.getElementById("stepImage");
-  const imageData=activeFlow.images[current];
-  // Reserve the image's dimensions before loading to prevent layout shifts.
-  stepImage.onload=null;
-  stepImage.width=imageData.width;
-  stepImage.height=imageData.height;
-  stepImage.alt="Tampilan aplikasi Tring! — "+step.title;
-  stepImage.onload=()=>{
-    if(activeFlow===flowAtRender && current===indexAtRender){
-      preloadNextStepImage(flowAtRender,indexAtRender);
-    }
-  };
-  stepImage.src=imageData.src;
+  const oldImage=document.getElementById("stepImage");
+  const stepImage=prepareStepImage(activeFlow,current,"high");
+  stepImage.id="stepImage";
+  // Replace the element, not just its src: on slow connections the previous
+  // screenshot cannot remain visible under the new step's title.
+  if(oldImage!==stepImage){
+    oldImage.removeAttribute("id");
+    oldImage.replaceWith(stepImage);
+  }
+  prepareStepImage(activeFlow,current+1,"high");
   const stepNo=String(current+1).padStart(2,"0");
   const totalNo=String(activeFlow.steps.length).padStart(2,"0");
   document.getElementById("stepNumber").textContent=stepNo;
@@ -319,6 +332,10 @@ document.getElementById("next").addEventListener("click",()=>{
 document.getElementById("backHome").addEventListener("click",()=>show(home));
 document.getElementById("backFromComing").addEventListener("click",()=>show(home));
 renderMenu();
+Object.values(flows).forEach(flow=>{
+  prepareStepImage(flow,0);
+  prepareStepImage(flow,1);
+});
 </script>
 
 </body>

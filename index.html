@@ -216,6 +216,17 @@ main{max-width:1000px;padding:32px 26px 48px}
 }
 
 </style>
+<style>
+#daftar{margin-top:16px;scroll-margin-top:90px}
+#daftar summary::-webkit-details-marker{display:none}
+#daftar summary::after{content:'+';color:#087a47;font-size:24px}
+#daftar[open] summary::after{content:'−'}
+.register-body{padding:16px 18px;background:white;border:1px solid #dce7de;border-radius:18px;margin-top:8px;font-size:15px;line-height:1.6}
+.register-body ol{padding-left:1.6em;margin:0}
+.register-body li{padding:4px}
+.register-body li::marker{color:#087a47;font-weight:bold}
+.register-body p{font-size:14px}
+</style>
 </head>
 <body>
 <header class="top">
@@ -231,6 +242,24 @@ main{max-width:1000px;padding:32px 26px 48px}
       <h1>Transaksi lebih mudah dengan Tring!</h1>
       <p class="intro">Ikuti panduan bergambar untuk melakukan transaksi gadai dan emas, langkah demi langkah.</p>
     </div>
+    <details id="daftar">
+      <summary class="menu-btn ready">
+        <span class="menu-icon"><svg viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="12" cy="10" r="5" fill="#f6d579"/><path d="M3 26a9 9 0 0 1 18 0M25 10v10m-5-5h10"/></svg></span>
+        <span class="menu-copy"><strong>Daftar Akun Baru Tring!</strong><span>Siapkan KTP, nomor HP aktif, dan email.</span></span>
+      </summary>
+      <div class="register-body">
+        <ol>
+          <li>Buka aplikasi Tring! dan pilih <b>Daftar</b>. Baca ketentuan, lalu centang jika Anda setuju.</li>
+          <li>Masukkan nomor HP dan masukkan kode OTP yang Anda terima ke aplikasi.</li>
+          <li>Masukkan alamat email. Buka email dari Pegadaian untuk melakukan verifikasi.</li>
+          <li>Foto KTP, lengkapi data diri, lalu ikuti petunjuk verifikasi wajah.</li>
+          <li>Buat User ID, lalu buat dan konfirmasi password serta PIN.</li>
+          <li>Pilih jenis layanan dan kantor cabang. Jika membuka Tabungan Emas, tunggu hingga muncul konfirmasi pembukaan rekening.</li>
+        </ol>
+        <p>Jaga kerahasiaan OTP, password, dan PIN. Jangan berikan kepada siapa pun, termasuk pendamping.</p>
+        <a class="review-link" href="https://www.pegadaian.co.id/tring/buka-akun-tring" target="_blank" rel="noopener noreferrer">Lihat 15 langkah bergambar di Pegadaian ↗</a>
+      </div>
+    </details>
     <h2 class="section-label">Pilih layanan</h2>
     <div class="menu" id="menu"></div>
     <div class="review-card">

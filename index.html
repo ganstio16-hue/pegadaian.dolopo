@@ -217,15 +217,7 @@ main{max-width:1000px;padding:32px 26px 48px}
 
 </style>
 <style>
-#daftar{margin-top:16px;scroll-margin-top:90px}
-#daftar summary::-webkit-details-marker{display:none}
-#daftar summary::after{content:'+';color:#087a47;font-size:24px}
-#daftar[open] summary::after{content:'−'}
-.register-body{padding:16px 18px;background:white;border:1px solid #dce7de;border-radius:18px;margin-top:8px;font-size:15px;line-height:1.6}
-.register-body ol{padding-left:1.6em;margin:0}
-.register-body li{padding:4px}
-.register-body li::marker{color:#087a47;font-weight:bold}
-.register-body p{font-size:14px}
+#daftar{margin-top:16px}
 </style>
 </head>
 <body>
@@ -240,26 +232,13 @@ main{max-width:1000px;padding:32px 26px 48px}
     <div class="hero">
       <div class="hero-rule" aria-hidden="true"></div>
       <h1>Transaksi lebih mudah dengan Tring!</h1>
-      <p class="intro">Ikuti panduan bergambar untuk melakukan transaksi gadai dan emas, langkah demi langkah.</p>
+      <p class="intro">Ikuti panduan bergambar untuk daftar akun, pembayaran gadai, dan transaksi emas.</p>
     </div>
-    <details id="daftar">
-      <summary class="menu-btn ready">
+    <button type="button" class="menu-btn ready" id="daftar">
         <span class="menu-icon"><svg viewBox="0 0 32 32" aria-hidden="true" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="12" cy="10" r="5" fill="#f6d579"/><path d="M3 26a9 9 0 0 1 18 0M25 10v10m-5-5h10"/></svg></span>
-        <span class="menu-copy"><strong>Daftar Akun Baru Tring!</strong><span>Siapkan KTP, nomor HP aktif, dan email.</span></span>
-      </summary>
-      <div class="register-body">
-        <ol>
-          <li>Buka aplikasi Tring! dan pilih <b>Daftar</b>. Baca ketentuan, lalu centang jika Anda setuju.</li>
-          <li>Masukkan nomor HP dan masukkan kode OTP yang Anda terima ke aplikasi.</li>
-          <li>Masukkan alamat email. Buka email dari Pegadaian untuk melakukan verifikasi.</li>
-          <li>Foto KTP, lengkapi data diri, lalu ikuti petunjuk verifikasi wajah.</li>
-          <li>Buat User ID, lalu buat dan konfirmasi password serta PIN.</li>
-          <li>Pilih jenis layanan dan kantor cabang. Jika membuka Tabungan Emas, tunggu hingga muncul konfirmasi pembukaan rekening.</li>
-        </ol>
-        <p>Jaga kerahasiaan OTP, password, dan PIN. Jangan berikan kepada siapa pun, termasuk pendamping.</p>
-        <a class="review-link" href="https://www.pegadaian.co.id/tring/buka-akun-tring" target="_blank" rel="noopener noreferrer">Lihat 15 langkah bergambar di Pegadaian ↗</a>
-      </div>
-    </details>
+        <span class="menu-copy"><strong>Daftar Akun Baru Tring!</strong><span>Panduan 15 langkah bergambar</span></span>
+        <span class="arrow">›</span>
+    </button>
     <h2 class="section-label">Pilih layanan</h2>
     <div class="menu" id="menu"></div>
     <div class="review-card">
@@ -310,6 +289,7 @@ main{max-width:1000px;padding:32px 26px 48px}
 
 <script>
 const flows = {
+  daftar: {"title":"Daftar Akun Baru Tring!","steps":[{"title":"Mulai pendaftaran","text":"Buka aplikasi Tring! dan ketuk “Daftar” pada layar awal."},{"title":"Baca ketentuan","text":"Baca syarat dan ketentuan. Jika setuju, centang kotak persetujuan dan lanjutkan."},{"title":"Daftarkan nomor HP","text":"Ketik nomor HP aktif Anda. Periksa kembali angkanya sebelum melanjutkan."},{"title":"Verifikasi nomor HP","text":"Masukkan kode OTP yang Anda terima di kolom verifikasi.","tip":"Rahasiakan OTP, termasuk dari petugas pendamping."},{"title":"Daftarkan email","text":"Masukkan alamat email yang bisa Anda buka saat ini."},{"title":"Verifikasi email","text":"Buka pesan dari Pegadaian dan ikuti petunjuk verifikasi. Periksa folder spam jika pesan belum terlihat."},{"title":"Foto KTP","text":"Posisikan KTP di dalam bingkai kamera. Pastikan seluruh tulisan terlihat jelas dan bebas pantulan cahaya."},{"title":"Periksa data diri","text":"Lengkapi data yang diminta dan cocokkan dengan KTP sebelum melanjutkan."},{"title":"Verifikasi wajah","text":"Hadapkan wajah ke kamera di tempat terang dan ikuti arahan di layar."},{"title":"Buat User ID","text":"Pilih User ID sesuai ketentuan di layar. Ingat User ID ini untuk masuk ke akun Anda."},{"title":"Buat password","text":"Buat kata sandi sesuai ketentuan aplikasi. Ketik ulang kata sandi yang sama untuk konfirmasi."},{"title":"Buat PIN","text":"Masukkan PIN pilihan Anda dan ulangi untuk mengonfirmasi.","tip":"Jangan bagikan PIN atau password kepada siapa pun."},{"title":"Pilih layanan","text":"Pilih layanan sesuai kebutuhan. Panduan berikutnya menunjukkan pembukaan rekening Tabungan Emas."},{"title":"Tentukan kantor cabang","text":"Pilih kantor cabang yang Anda inginkan. Periksa pilihan Anda sebelum melanjutkan."},{"title":"Cek konfirmasi pembukaan rekening","text":"Pastikan aplikasi menampilkan pemberitahuan bahwa rekening Tabungan Emas berhasil dibuka."}],"images":[{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/1.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/2.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/3.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/4.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/5.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/6.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/7.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/8.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/9.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/10.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/11.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/12.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/13.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/14.webp","width":800,"height":1660},{"src":"https://storage.googleapis.com/sahabat-pegadaian-asset-prd/media-page/tring/buka-akun-tring/user-baru/15.webp","width":800,"height":1660}]},
   gadai: {"title":"Pembayaran Gadai","steps":[{"title":"Buka Aplikasi Tring!","text":"Masuk ke aplikasi Tring! dan pilih menu “Gadai”.","tip":""},{"title":"Buka Menu Gadai","text":"Tekan “Lihat Menu Gadai Lainnya”.","tip":""},{"title":"Pilih Bayar Gadai","text":"Tekan menu “Bayar Gadai”.","tip":""},{"title":"Pilih Nomor Kredit","text":"Pilih nomor kredit gadai yang ingin dibayarkan.","tip":""},{"title":"Detail Bayar Kredit","text":"Tekan kolom “Jenis Transaksi”.","tip":""},{"title":"Pilih Jenis Transaksi","text":"Pilih Perpanjang, Cicil, atau Pelunasan sesuai kebutuhan.","tip":""},{"title":"Tentukan Metode Pembayaran","text":"Tekan “Pilih metode pembayaran”.","tip":""},{"title":"Pilih Metode Pembayaran","text":"Pilih metode pembayaran yang diinginkan, kemudian tekan “Pilih”.","tip":""},{"title":"Bayar Gadai","text":"Pastikan total dan metode pembayaran sudah sesuai, kemudian tekan “Bayar”.","tip":""},{"title":"Konfirmasi Pembayaran","text":"Periksa kembali rincian transaksi, kemudian tekan “Lanjutkan”.","tip":""},{"title":"Selesaikan Pembayaran","text":"Salin nomor Virtual Account dan lakukan pembayaran sesuai nominal tagihan sebelum batas waktu berakhir.","tip":"Setelah pembayaran dilakukan, tekan “Perbarui Halaman” untuk memeriksa status transaksi. Pastikan pembayaran berhasil."}],"images":[{"src":"gadai-01.jpeg","width":702,"height":1600},{"src":"gadai-02.jpeg","width":702,"height":1600},{"src":"gadai-03.jpeg","width":702,"height":1600},{"src":"gadai-04.jpeg","width":702,"height":1600},{"src":"gadai-05.jpeg","width":720,"height":1639},{"src":"gadai-06.jpeg","width":720,"height":1639},{"src":"gadai-07.jpeg","width":720,"height":1639},{"src":"gadai-08.jpeg","width":720,"height":1639},{"src":"gadai-09.jpeg","width":720,"height":1639},{"src":"gadai-10.jpeg","width":720,"height":1639},{"src":"gadai-11.jpeg","width":702,"height":1600}]},
   jual: {
     title: "Jual Tabungan Emas",
@@ -356,6 +336,13 @@ function show(section){
   // Scroll only when changing sections, not when changing guide steps.
   requestAnimationFrame(()=>window.scrollTo({top:0,left:0,behavior:"auto"}));
 }
+document.getElementById("daftar").addEventListener("click",()=>{
+  activeFlow=flows.daftar;
+  current=0;
+  document.getElementById("guideTitle").textContent=activeFlow.title;
+  show(guide);
+  renderStep();
+});
 function renderMenu(){
   const menu=document.getElementById("menu");
   menu.innerHTML=categories.map((c,i)=>`
@@ -393,6 +380,7 @@ function prepareStepImage(flow, stepIndex, priority="low"){
     image.decoding="sync";
     image.fetchPriority=priority;
     image.alt="Tampilan aplikasi Tring! — "+flow.steps[stepIndex].title;
+    if(flow===flows.daftar) image.referrerPolicy="no-referrer";
     image.src=data.src;
     preparedImages.set(data.src,image);
     // Decode ahead when supported; the same element will be shown later.
@@ -455,6 +443,7 @@ document.getElementById("backHome").addEventListener("click",()=>show(home));
 document.getElementById("backFromComing").addEventListener("click",()=>show(home));
 renderMenu();
 Object.values(flows).forEach(flow=>{
+  if(flow===flows.daftar) return;
   prepareStepImage(flow,0);
   prepareStepImage(flow,1);
 });
